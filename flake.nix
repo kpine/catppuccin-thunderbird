@@ -1,14 +1,14 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-23.11";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
   description = "Development shell flake";
   outputs = { self, nixpkgs, flake-utils }: flake-utils.lib.eachDefaultSystem (system: {
-    devShell = let 
+    devShell = let
       pkgs = nixpkgs.legacyPackages.${system};
-    in 
+    in
       pkgs.mkShell {
         packages = with pkgs; [
           deno
